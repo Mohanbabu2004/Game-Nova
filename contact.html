@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Game Nova</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/logo/game-nova-logo.svg" alt="Game Nova Logo">
+        <span>GAME NOVA</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="games.html">All Games</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#trending">Trending</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="nav-auth-slot">
+          <a href="login.html" class="btn btn-primary btn-sm">Login / Sign Up</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-tag">Get In Touch</span>
+        <h1>Contact <span style="color:var(--neon-cyan);">Game Nova</span></h1>
+        <p>Have feedback, game suggestions, or bug reports? Send a message to our arcade team.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="info-panel">
+            <h3>Support &amp; Community</h3>
+            <p style="color:var(--text-secondary);margin-bottom:1.25rem;">
+              We love hearing from players and indie HTML5 creators. Reach out anytime using the form or direct channels below.
+            </p>
+            <ul class="meta-list">
+              <li><span>Support Email</span><strong>support@gamenova.example</strong></li>
+              <li><span>Response Time</span><strong>Within 24 Hours</strong></li>
+              <li><span>Platform</span><strong>HTML5 / Web Browser</strong></li>
+              <li><span>HQ</span><strong>Cyber Arcade Lab</strong></li>
+            </ul>
+          </div>
+
+          <div class="form-card">
+            <h2 style="font-family:var(--font-display);margin-bottom:1.25rem;">Send a Message</h2>
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="contact-name">Your Name</label>
+                <input type="text" id="contact-name" class="form-control" placeholder="Alex Mercer" required>
+                <div id="contact-name-err" class="form-error"></div>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" class="form-control" placeholder="alex@example.com" required>
+                <div id="contact-email-err" class="form-error"></div>
+              </div>
+              <div class="form-group">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" class="form-control" placeholder="New game idea / Feedback" required>
+                <div id="contact-subject-err" class="form-error"></div>
+              </div>
+              <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" rows="4" class="form-control" placeholder="Write your message here..." required></textarea>
+                <div id="contact-message-err" class="form-error"></div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+              <div id="contact-success" style="display:none;margin-top:1rem;color:var(--neon-green);font-weight:600;">
+                ✔ Your message has been submitted (demo mode).
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 Game Nova.</span>
+        <span><a href="index.html" style="color:var(--neon-cyan);">Home</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>');</script>
+  <script src="js/games.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

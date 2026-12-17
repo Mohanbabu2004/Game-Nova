@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Turbo Racer | Game Nova</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #060a15;
+      color: #f1f5f9;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 12px;
+      gap: 10px;
+    }
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 340px;
+      background: #0f172a;
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+    }
+    .hud strong { color: #00f5ff; }
+    canvas {
+      background: #0c1224;
+      border: 2px solid #00f5ff;
+      border-radius: 10px;
+    }
+    .controls { display: flex; gap: 18px; }
+    button {
+      background: #131c33;
+      color: #00f5ff;
+      border: 1px solid rgba(0, 245, 255, 0.45);
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-start {
+      background: linear-gradient(135deg, #00f5ff, #3b82f6);
+      color: #050814;
+      border: none;
+      padding: 7px 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <span>Score: <strong id="score">0</strong></span>
+    <span>Speed: <strong id="speed">1x</strong></span>
+    <button id="startBtn" class="btn-start" type="button">Restart</button>
+  </div>
+  <canvas id="road" width="330" height="400"></canvas>
+  <div class="controls">
+    <button id="leftBtn" type="button">◀ Steer Left</button>
+    <button id="rightBtn" type="button">Steer Right ▶</button>
+  </div>
+
+  <script src="../js/games.js"></script>
+  <script>
+    const canvas = document.getElementById('road');
+    const ctx = canvas.getContext('2d');
+    const lanes = [55, 165, 275];
+    let playerLane, obstacles, score, speed, offset, tickCount, running, raf;
+
+    function init() {
+      playerLane = 1;
+      obstacles = [];
+      score = 0;
+      speed = 4.2;
+      offset = 0;
+      tickCount = 0;
+      running = true;
+      document.getElementById('score').textContent = '0';
+      document.getElementById('speed').textContent = '1.0x';
+      if (raf) cancelAnimationFrame(raf);
+      loop();
+    }
+
+    function loop() {
+      if (!running) return;
+      update();
+      draw();
+      raf = requestAnimationFrame(loop);
+    }
+
+    function update() {
+      tickCount++;
+      offset = (offset + speed) % 40;
+      if (tickCount % 6 === 0) {
+        score += 5;
+        speed = 4.2 + Math.min(5, score / 280);
+        document.getElementById('score').textContent = score;
+        document.getElementById('speed').textContent = (speed / 4.2).toFixed(1) + 'x';
+      }
+
+      if (tickCount % 42 === 0) {
+        const lane = Math.floor(Math.random() * 3);
+        const isNitro = Math.random() < 0.25;
+        obstacles.push({ lane, y: -50, isNitro });
+      }
+
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const o = obstacles[i];
+        o.y += speed;
+        if (o.lane === playerLane && o.y > 280 && o.y < 365) {
+          if (o.isNitro) {
+            score += 50;
+            obstacles.splice(i, 1);
+            continue;
+          } else {
+            endGame();
+            return;
+          }
+        }
+        if (o.y > canvas.height + 50) obstacles.splice(i, 1);
+      }
+    }
+
+    function draw() {
+      ctx.fillStyle = '#0c1224';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Lane dividers
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([20, 20]);
+      ctx.lineDashOffset = -offset;
+      [110, 220].forEach(x => {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // Player car
+      const px = lanes[playerLane];
+      ctx.fillStyle = '#00f5ff';
+      ctx.fillRect(px - 22, 310, 44, 68);
+      ctx.fillStyle = '#090e1c';
+      ctx.fillRect(px - 15, 322, 30, 18);
+
+      // Obstacles & Nitro
+      obstacles.forEach(o => {
+        const ox = lanes[o.lane];
+        if (o.isNitro) {
+          ctx.fillStyle = '#22c55e';
+          ctx.beginPath();
+          ctx.arc(ox, o.y + 20, 14, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = '#ec4899';
+          ctx.fillRect(ox - 22, o.y, 44, 64);
+        }
+      });
+    }
+
+    function endGame() {
+      running = false;
+      ctx.fillStyle = 'rgba(6, 10, 21, 0.82)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#f43f5e';
+      ctx.font = 'bold 26px Segoe UI';
+      ctx.textAlign = 'center';
+      ctx.fillText('CRASHED!', canvas.width / 2, canvas.height / 2 - 10);
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = 'bold 18px Segoe UI';
+      ctx.fillText('Score: ' + score, canvas.width / 2, canvas.height / 2 + 22);
+
+      if (typeof NovaStorage !== 'undefined') NovaStorage.recordScore('neon-turbo-racer', score);
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'GAME_NOVA_SCORE', gameId: 'neon-turbo-racer', score: score }, '*');
+      }
+    }
+
+    function steer(delta) {
+      if (!running) return;
+      playerLane = Math.max(0, Math.min(2, playerLane + delta));
+    }
+
+    function handleKey(rawKey) {
+      const k = String(rawKey || '').toLowerCase();
+      if (k === 'arrowleft' || k === 'a') steer(-1);
+      if (k === 'arrowright' || k === 'd') steer(1);
+    }
+
+    document.addEventListener('keydown', e => handleKey(e.key));
+    window.addEventListener('message', e => {
+      if (e.data && e.data.type === 'GAME_NOVA_KEY' && e.data.phase === 'keydown') {
+        handleKey(e.data.key);
+      }
+    });
+    document.getElementById('leftBtn').addEventListener('click', () => steer(-1));
+    document.getElementById('rightBtn').addEventListener('click', () => steer(1));
+    document.getElementById('startBtn').addEventListener('click', init);
+    init();
+  </script>
+</body>
+</html>

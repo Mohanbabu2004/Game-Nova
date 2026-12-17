@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a0b2e"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#061224"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg5)"/>
+  <circle cx="300" cy="145" r="55" fill="#f59e0b" opacity="0.85"/>
+  <polygon points="220,165 380,165 560,360 40,360" fill="#0d1b35" stroke="#00f5ff" stroke-width="3"/>
+  <line x1="300" y1="175" x2="300" y2="355" stroke="#38bdf8" stroke-width="5" stroke-dasharray="18 14"/>
+  <rect x="266" y="255" width="68" height="44" rx="10" fill="#ec4899" stroke="#00f5ff" stroke-width="2.5"/>
+  <rect x="276" y="263" width="48" height="14" rx="4" fill="#090d16"/>
+  <circle cx="278" cy="296" r="6" fill="#00f5ff"/>
+  <circle cx="322" cy="296" r="6" fill="#00f5ff"/>
+  <text x="36" y="50" fill="#00f5ff" font-family="Arial, sans-serif" font-weight="bold" font-size="22" letter-spacing="3">NEON TURBO RACER</text>
+</svg>

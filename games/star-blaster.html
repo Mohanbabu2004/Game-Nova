@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star Blaster | Game Nova</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #050814;
+      color: #f1f5f9;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 12px;
+      gap: 10px;
+    }
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 420px;
+      background: #0f172a;
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+    }
+    .hud strong { color: #00f5ff; }
+    canvas {
+      background: radial-gradient(circle at top, #121738, #050814);
+      border: 2px solid #a855f7;
+      border-radius: 10px;
+      max-width: 100%;
+      height: auto;
+    }
+    .controls { display: flex; gap: 10px; }
+    button {
+      background: #131c33;
+      color: #00f5ff;
+      border: 1px solid rgba(0, 245, 255, 0.45);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-start {
+      background: linear-gradient(135deg, #00f5ff, #3b82f6);
+      color: #050814;
+      border: none;
+      padding: 7px 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <span>Score: <strong id="score">0</strong></span>
+    <span>Lives: <strong id="lives">3</strong></span>
+    <button id="startBtn" class="btn-start" type="button">Restart</button>
+  </div>
+  <canvas id="space" width="420" height="390"></canvas>
+  <div class="controls">
+    <button type="button" id="leftBtn">◀ Left</button>
+    <button type="button" id="fireBtn">⚡ Fire</button>
+    <button type="button" id="rightBtn">Right ▶</button>
+  </div>
+
+  <script src="../js/games.js"></script>
+  <script>
+    const canvas = document.getElementById('space');
+    const ctx = canvas.getContext('2d');
+    let ship, bullets, enemies, score, lives, running, keys = {}, spawnTimer = 0, fireCooldown = 0, raf;
+
+    function init() {
+      ship = { x: canvas.width / 2, y: canvas.height - 36, w: 32, h: 24 };
+      bullets = [];
+      enemies = [];
+      score = 0;
+      lives = 3;
+      running = true;
+      spawnTimer = 0;
+      document.getElementById('score').textContent = '0';
+      document.getElementById('lives').textContent = '3';
+      if (raf) cancelAnimationFrame(raf);
+      loop();
+    }
+
+    function shoot() {
+      if (!running || fireCooldown > 0) return;
+      bullets.push({ x: ship.x, y: ship.y - 16 });
+      fireCooldown = 12;
+    }
+
+    function loop() {
+      if (!running) return;
+      update();
+      draw();
+      raf = requestAnimationFrame(loop);
+    }
+
+    function update() {
+      if (fireCooldown > 0) fireCooldown--;
+      if (keys.left) ship.x = Math.max(22, ship.x - 5.2);
+      if (keys.right) ship.x = Math.min(canvas.width - 22, ship.x + 5.2);
+      if (keys.fire) shoot();
+
+      spawnTimer++;
+      if (spawnTimer > 38) {
+        spawnTimer = 0;
+        enemies.push({
+          x: 24 + Math.random() * (canvas.width - 48),
+          y: -16,
+          r: 14,
+          speed: 1.7 + Math.min(2.5, score / 300)
+        });
+      }
+
+      bullets.forEach(b => b.y -= 7.5);
+      bullets = bullets.filter(b => b.y > -10);
+
+      for (let i = enemies.length - 1; i >= 0; i--) {
+        const e = enemies[i];
+        e.y += e.speed;
+
+        // Bullet hit
+        for (let j = bullets.length - 1; j >= 0; j--) {
+          const b = bullets[j];
+          if (Math.hypot(e.x - b.x, e.y - b.y) < e.r + 6) {
+            enemies.splice(i, 1);
+            bullets.splice(j, 1);
+            score += 20;
+            document.getElementById('score').textContent = score;
+            break;
+          }
+        }
+
+        if (enemies[i] && e.y > canvas.height + 16) {
+          enemies.splice(i, 1);
+          lives--;
+          document.getElementById('lives').textContent = lives;
+          if (lives <= 0) endGame();
+        }
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Ship
+      ctx.fillStyle = '#00f5ff';
+      ctx.beginPath();
+      ctx.moveTo(ship.x, ship.y - 16);
+      ctx.lineTo(ship.x - 16, ship.y + 12);
+      ctx.lineTo(ship.x + 16, ship.y + 12);
+      ctx.closePath();
+      ctx.fill();
+
+      // Bullets
+      ctx.fillStyle = '#f43f5e';
+      bullets.forEach(b => ctx.fillRect(b.x - 2.5, b.y - 10, 5, 14));
+
+      // Enemies
+      enemies.forEach(e => {
+        ctx.fillStyle = '#a855f7';
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+    }
+
+    function endGame() {
+      running = false;
+      ctx.fillStyle = 'rgba(5, 8, 20, 0.8)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#00f5ff';
+      ctx.font = 'bold 26px Segoe UI';
+      ctx.textAlign = 'center';
+      ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - 12);
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = 'bold 18px Segoe UI';
+      ctx.fillText('Final Score: ' + score, canvas.width / 2, canvas.height / 2 + 22);
+
+      if (score > 0) {
+        if (typeof NovaStorage !== 'undefined') NovaStorage.recordScore('star-blaster', score);
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'GAME_NOVA_SCORE', gameId: 'star-blaster', score: score }, '*');
+        }
+      }
+    }
+
+    function setKeyState(rawKey, isDown) {
+      const k = String(rawKey || '').toLowerCase();
+      if (k === 'arrowleft' || k === 'a') keys.left = isDown;
+      if (k === 'arrowright' || k === 'd') keys.right = isDown;
+      if (k === ' ') keys.fire = isDown;
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === ' ') e.preventDefault();
+      setKeyState(e.key, true);
+    });
+    document.addEventListener('keyup', e => {
+      setKeyState(e.key, false);
+    });
+    window.addEventListener('message', e => {
+      if (e.data && e.data.type === 'GAME_NOVA_KEY') {
+        setKeyState(e.data.key, e.data.phase === 'keydown');
+      }
+    });
+
+    function bindHold(id, prop) {
+      const el = document.getElementById(id);
+      el.addEventListener('mousedown', () => keys[prop] = true);
+      el.addEventListener('mouseup', () => keys[prop] = false);
+      el.addEventListener('mouseleave', () => keys[prop] = false);
+      el.addEventListener('touchstart', e => { e.preventDefault(); keys[prop] = true; });
+      el.addEventListener('touchend', () => keys[prop] = false);
+    }
+    bindHold('leftBtn', 'left');
+    bindHold('rightBtn', 'right');
+    bindHold('fireBtn', 'fire');
+    document.getElementById('startBtn').addEventListener('click', init);
+    init();
+  </script>
+</body>
+</html>

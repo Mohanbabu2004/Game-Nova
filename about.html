@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Game Nova</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/logo/game-nova-logo.svg" alt="Game Nova Logo">
+        <span>GAME NOVA</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="games.html">All Games</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#trending">Trending</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="nav-auth-slot">
+          <a href="login.html" class="btn btn-primary btn-sm">Login / Sign Up</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-tag">Our Mission</span>
+        <h1>About <span style="color:var(--neon-cyan);">Game Nova</span></h1>
+        <p>Built for instant browser play without downloads, heavy installs, or paywalls.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="info-panel">
+            <h3>⚡ Instant Play</h3>
+            <p style="color:var(--text-secondary);">
+              Every title on Game Nova runs directly in Chrome, Edge, Firefox, or mobile browsers using lightweight HTML5 Canvas and pure JavaScript.
+            </p>
+          </div>
+          <div class="info-panel">
+            <h3>📱 Cross-Device UI</h3>
+            <p style="color:var(--text-secondary);">
+              Designed with responsive CSS Grid, Flexbox, and jQuery interactions for laptops, desktops, tablets, and Android Chrome phones.
+            </p>
+          </div>
+          <div class="info-panel">
+            <h3>🏆 Competitive Spirit</h3>
+            <p style="color:var(--text-secondary);">
+              Track personal favorites, recently played history, and top arcade scores with local browser persistence and live leaderboard updates.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-panel" style="margin-top:2rem;">
+          <h3>Technology Stack</h3>
+          <p style="color:var(--text-secondary);margin-bottom:1rem;">
+            Game Nova is engineered cleanly using core web standards—without external CSS or JS frameworks—ensuring fast load times and maintainable code:
+          </p>
+          <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.75rem;color:var(--text-primary);">
+            <li>✔ Semantic HTML5 &amp; Canvas</li>
+            <li>✔ Modern CSS3 Variables &amp; Grid</li>
+            <li>✔ Vanilla JavaScript ES6+</li>
+            <li>✔ jQuery 3.7 Animations &amp; Events</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 Game Nova.</span>
+        <span><a href="contact.html" style="color:var(--neon-cyan);">Contact Us</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>');</script>
+  <script src="js/games.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

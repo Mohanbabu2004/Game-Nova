@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Penalty Pro | Game Nova</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #060a15;
+      color: #f1f5f9;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+      gap: 14px;
+    }
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 440px;
+      background: #0f172a;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+    }
+    .hud strong { color: #34d399; }
+    .goal {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, #0b1b36, #072219);
+      border: 4px solid #00f5ff;
+      border-bottom: none;
+      border-radius: 14px 14px 0 0;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .zone {
+      height: 80px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      color: #e2e8f0;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .zone:hover { background: rgba(0, 245, 255, 0.15); transform: scale(1.03); }
+    .zone.keeper { background: rgba(244, 63, 94, 0.35); border-color: #f43f5e; }
+    .zone.goal-hit { background: rgba(34, 197, 94, 0.35); border-color: #22c55e; }
+    .btn-start {
+      background: linear-gradient(135deg, #34d399, #00f5ff);
+      color: #050814;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #status { font-weight: 700; color: #38bdf8; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <span>Round: <strong id="round">1/5</strong></span>
+    <span>Goals: <strong id="goals">0</strong></span>
+    <button id="restartBtn" class="btn-start" type="button">New Match</button>
+  </div>
+
+  <div class="goal" id="goal">
+    <button type="button" class="zone" data-z="0">Top Left</button>
+    <button type="button" class="zone" data-z="1">Top Center</button>
+    <button type="button" class="zone" data-z="2">Top Right</button>
+    <button type="button" class="zone" data-z="3">Low Left</button>
+    <button type="button" class="zone" data-z="4">Low Center</button>
+    <button type="button" class="zone" data-z="5">Low Right</button>
+  </div>
+
+  <div id="status">Pick a target corner to shoot!</div>
+
+  <script src="../js/games.js"></script>
+  <script>
+    let round = 1, goals = 0, locked = false;
+
+    function resetMatch() {
+      round = 1;
+      goals = 0;
+      locked = false;
+      document.getElementById('round').textContent = '1/5';
+      document.getElementById('goals').textContent = '0';
+      document.getElementById('status').textContent = 'Pick a target corner to shoot!';
+      clearZones();
+    }
+
+    function clearZones() {
+      document.querySelectorAll('.zone').forEach(z => z.classList.remove('keeper', 'goal-hit'));
+    }
+
+    document.querySelectorAll('.zone').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (locked || round > 5) return;
+        locked = true;
+        clearZones();
+
+        const shot = Number(btn.dataset.z);
+        const keeperDive = Math.floor(Math.random() * 6);
+        const zones = document.querySelectorAll('.zone');
+        zones[keeperDive].classList.add('keeper');
+
+        if (shot === keeperDive) {
+          document.getElementById('status').textContent = 'SAVED by the Cyber Keeper!';
+        } else {
+          goals++;
+          zones[shot].classList.add('goal-hit');
+          document.getElementById('goals').textContent = goals;
+          document.getElementById('status').textContent = 'GOAL! Perfect strike!';
+        }
+
+        setTimeout(() => {
+          round++;
+          if (round > 5) {
+            const score = goals * 100;
+            document.getElementById('status').textContent = 'Shootout Complete! ' + goals + '/5 Goals (' + score + ' pts)';
+            if (score > 0) {
+              if (typeof NovaStorage !== 'undefined') NovaStorage.recordScore('cyber-penalty-pro', score);
+              if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: 'GAME_NOVA_SCORE', gameId: 'cyber-penalty-pro', score: score }, '*');
+              }
+            }
+          } else {
+            document.getElementById('round').textContent = round + '/5';
+            clearZones();
+            locked = false;
+          }
+        }, 700);
+      });
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', resetMatch);
+  </script>
+</body>
+</html>

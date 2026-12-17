@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320">
+  <rect width="600" height="320" fill="#081a24"/>
+  <path d="M60 220 L180 140 L290 190 L430 95 L540 150" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="430" cy="95" r="14" fill="#00f5ff"/>
+  <text x="36" y="54" fill="#34d399" font-family="Arial, sans-serif" font-weight="bold" font-size="22">SEASON LEADERBOARD LIVE</text>
+</svg>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player Profile | Game Nova</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/logo/game-nova-logo.svg" alt="Game Nova Logo">
+        <span>GAME NOVA</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="games.html">All Games</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#trending">Trending</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="nav-auth-slot">
+          <a href="login.html" class="btn btn-primary btn-sm">Login / Sign Up</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="profile-page">
+    <section class="section">
+      <div class="container">
+        <!-- Guest Banner -->
+        <div id="profile-guest" class="profile-header" style="display:none;">
+          <div>
+            <h1 style="font-family:var(--font-display);margin-bottom:0.35rem;">Guest Player Session</h1>
+            <p style="color:var(--text-secondary);">Sign in or register to set a custom gamer tag on the Game Nova leaderboard.</p>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="register.html" class="btn btn-primary">Create Account</a>
+          </div>
+        </div>
+
+        <!-- Logged-In Player Card -->
+        <div id="profile-logged-in" class="profile-header" style="display:none;">
+          <div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;">
+            <div id="profile-avatar" class="avatar-circle">G</div>
+            <div>
+              <span class="section-tag">Active Gamer Profile</span>
+              <h1 id="profile-username" style="font-family:var(--font-display);">Player</h1>
+              <p id="profile-email" style="color:var(--text-secondary);font-size:0.9rem;"></p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+            <div>
+              <span style="display:block;font-size:0.8rem;color:var(--text-secondary);">Total Best Score</span>
+              <strong id="profile-total-score" style="font-family:var(--font-display);font-size:1.35rem;color:var(--neon-cyan);">0 pts</strong>
+            </div>
+            <button type="button" id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+          </div>
+        </div>
+
+        <div class="demo-notice" style="margin-bottom:2.5rem;">
+          <strong>Demo Storage:</strong> Favorites, recent games, and demo profile details are persisted in browser <code>localStorage</code>. Production apps require a secure backend API.
+        </div>
+
+        <!-- Favorite Games -->
+        <div style="margin-bottom:3.5rem;">
+          <div class="section-header">
+            <div>
+              <span class="section-tag">Saved Collection</span>
+              <h2 class="section-title">Favorite <span>Games</span></h2>
+            </div>
+          </div>
+          <div id="profile-favorites-grid" class="games-grid"></div>
+        </div>
+
+        <!-- Recently Played -->
+        <div>
+          <div class="section-header">
+            <div>
+              <span class="section-tag">Play History</span>
+              <h2 class="section-title">Recently <span>Played</span></h2>
+            </div>
+          </div>
+          <div id="profile-recent-grid" class="games-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 Game Nova.</span>
+        <span><a href="games.html" style="color:var(--neon-cyan);">Explore Games</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>');</script>
+  <script src="js/games.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

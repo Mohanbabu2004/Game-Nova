@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Dungeon Quest | Game Nova</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #060a15;
+      color: #f1f5f9;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 12px;
+      gap: 10px;
+    }
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 400px;
+      background: #0f172a;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+    }
+    .hud strong { color: #22c55e; }
+    canvas {
+      background: #0a1222;
+      border: 2px solid #22c55e;
+      border-radius: 10px;
+      max-width: 100%;
+    }
+    .controls { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .row { display: flex; gap: 8px; }
+    button {
+      background: #131c33;
+      color: #22c55e;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-start { background: linear-gradient(135deg, #22c55e, #00f5ff); color: #050814; border: none; }
+    #status { color: #94a3b8; font-size: 0.9rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <span>Crystals: <strong id="crystals">0/4</strong></span>
+    <span>Score: <strong id="score">0</strong></span>
+    <button id="restartBtn" class="btn-start" type="button">Restart</button>
+  </div>
+  <canvas id="vault" width="360" height="360"></canvas>
+  <div id="status">Collect all 4 yellow crystals, avoid red sentinels, reach green portal!</div>
+  <div class="controls">
+    <button type="button" data-move="0,-1">▲</button>
+    <div class="row">
+      <button type="button" data-move="-1,0">◀</button>
+      <button type="button" data-move="0,1">▼</button>
+      <button type="button" data-move="1,0">▶</button>
+    </div>
+  </div>
+
+  <script src="../js/games.js"></script>
+  <script>
+    const canvas = document.getElementById('vault');
+    const ctx = canvas.getContext('2d');
+    const N = 9, size = canvas.width / N;
+    const walls = [
+      '2,1','2,2','2,3','6,1','6,2','4,4','4,5','1,6','2,6','6,6','7,6'
+    ];
+
+    let player, crystals, sentinels, portal, score, running, tickLoop;
+
+    function init() {
+      player = { x: 0, y: 0 };
+      crystals = [{ x: 4, y: 1 }, { x: 8, y: 2 }, { x: 1, y: 7 }, { x: 7, y: 7 }];
+      sentinels = [
+        { x: 3, y: 3, dx: 1 },
+        { x: 5, y: 5, dx: -1 }
+      ];
+      portal = { x: 8, y: 8 };
+      score = 0;
+      running = true;
+      updateHud();
+      if (tickLoop) clearInterval(tickLoop);
+      tickLoop = setInterval(moveSentinels, 450);
+      draw();
+    }
+
+    function isWall(x, y) {
+      return x < 0 || y < 0 || x >= N || y >= N || walls.includes(x + ',' + y);
+    }
+
+    function movePlayer(dx, dy) {
+      if (!running) return;
+      const nx = player.x + dx, ny = player.y + dy;
+      if (isWall(nx, ny)) return;
+      player.x = nx;
+      player.y = ny;
+
+      const idx = crystals.findIndex(c => c.x === player.x && c.y === player.y);
+      if (idx !== -1) {
+        crystals.splice(idx, 1);
+        score += 50;
+      }
+
+      if (sentinels.some(s => s.x === player.x && s.y === player.y)) {
+        endGame(false);
+        return;
+      }
+
+      if (crystals.length === 0 && player.x === portal.x && player.y === portal.y) {
+        score += 150;
+        endGame(true);
+        return;
+      }
+
+      updateHud();
+      draw();
+    }
+
+    function moveSentinels() {
+      if (!running) return;
+      sentinels.forEach(s => {
+        if (isWall(s.x + s.dx, s.y)) s.dx *= -1;
+        else s.x += s.dx;
+      });
+      if (sentinels.some(s => s.x === player.x && s.y === player.y)) {
+        endGame(false);
+        return;
+      }
+      draw();
+    }
+
+    function updateHud() {
+      document.getElementById('crystals').textContent = (4 - crystals.length) + '/4';
+      document.getElementById('score').textContent = score;
+    }
+
+    function draw() {
+      ctx.fillStyle = '#0a1222';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Grid & Walls
+      for (let y = 0; y < N; y++) {
+        for (let x = 0; x < N; x++) {
+          ctx.strokeStyle = 'rgba(56,189,248,0.1)';
+          ctx.strokeRect(x * size, y * size, size, size);
+          if (walls.includes(x + ',' + y)) {
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(x * size + 2, y * size + 2, size - 4, size - 4);
+          }
+        }
+      }
+
+      // Portal
+      ctx.fillStyle = crystals.length === 0 ? '#22c55e' : '#334155';
+      ctx.fillRect(portal.x * size + 6, portal.y * size + 6, size - 12, size - 12);
+
+      // Crystals
+      crystals.forEach(c => {
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.arc(c.x * size + size / 2, c.y * size + size / 2, 9, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Sentinels
+      sentinels.forEach(s => {
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath();
+        ctx.arc(s.x * size + size / 2, s.y * size + size / 2, 11, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Player
+      ctx.fillStyle = '#00f5ff';
+      ctx.beginPath();
+      ctx.arc(player.x * size + size / 2, player.y * size + size / 2, 12, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function endGame(won) {
+      running = false;
+      clearInterval(tickLoop);
+      updateHud();
+      draw();
+      document.getElementById('status').textContent = won
+        ? 'Vault Escaped! Final Score: ' + score
+        : 'Caught by Sentinel! Score: ' + score;
+      if (score > 0) {
+        if (typeof NovaStorage !== 'undefined') NovaStorage.recordScore('nova-dungeon-quest', score);
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'GAME_NOVA_SCORE', gameId: 'nova-dungeon-quest', score: score }, '*');
+        }
+      }
+    }
+
+    function handleKey(rawKey) {
+      const k = String(rawKey || '').toLowerCase();
+      if (k === 'arrowup' || k === 'w') movePlayer(0, -1);
+      if (k === 'arrowdown' || k === 's') movePlayer(0, 1);
+      if (k === 'arrowleft' || k === 'a') movePlayer(-1, 0);
+      if (k === 'arrowright' || k === 'd') movePlayer(1, 0);
+    }
+
+    document.addEventListener('keydown', e => {
+      const k = e.key.toLowerCase();
+      if (['arrowup','arrowdown','arrowleft','arrowright'].includes(k)) e.preventDefault();
+      handleKey(e.key);
+    });
+    window.addEventListener('message', e => {
+      if (e.data && e.data.type === 'GAME_NOVA_KEY' && e.data.phase === 'keydown') {
+        handleKey(e.data.key);
+      }
+    });
+
+    document.querySelectorAll('[data-move]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [dx, dy] = btn.dataset.move.split(',').map(Number);
+        movePlayer(dx, dy);
+      });
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', init);
+    init();
+  </script>
+</body>
+</html>

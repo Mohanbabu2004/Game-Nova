@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320">
+  <rect width="600" height="320" fill="#130d2b"/>
+  <rect x="70" y="90" width="460" height="160" rx="16" fill="#1e1b4b" stroke="#a855f7" stroke-width="3"/>
+  <circle cx="170" cy="170" r="40" fill="#00f5ff" opacity="0.8"/>
+  <rect x="240" y="140" width="230" height="18" rx="9" fill="#38bdf8"/>
+  <rect x="240" y="178" width="160" height="14" rx="7" fill="#a855f7"/>
+  <text x="36" y="54" fill="#a855f7" font-family="Arial, sans-serif" font-weight="bold" font-size="22">HTML5 ARCADE ENGINE 2.0</text>
+</svg>

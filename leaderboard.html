@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard | Game Nova</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/logo/game-nova-logo.svg" alt="Game Nova Logo">
+        <span>GAME NOVA</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="games.html">All Games</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#trending">Trending</a>
+        <a href="leaderboard.html" class="active">Leaderboard</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="nav-auth-slot">
+          <a href="login.html" class="btn btn-primary btn-sm">Login / Sign Up</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-tag">Hall of Champions</span>
+        <h1>Gaming <span style="color:var(--neon-cyan);">Leaderboard</span></h1>
+        <p>Top player scores across Game Nova. Play any game while signed in to put your gamer tag at #1!</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+          <div>
+            <label for="leaderboard-game-filter" style="color:var(--text-secondary);margin-right:0.5rem;">Filter by Game:</label>
+            <select id="leaderboard-game-filter" class="sort-select">
+              <option value="all">All Games</option>
+            </select>
+          </div>
+          <a href="games.html" class="btn btn-primary btn-sm">Play to Beat High Scores</a>
+        </div>
+
+        <div class="table-card">
+          <table id="leaderboard-table" class="nova-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Game</th>
+                <th>High Score</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 Game Nova.</span>
+        <span><a href="games.html" style="color:var(--neon-cyan);">Play Games</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>');</script>
+  <script src="js/games.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

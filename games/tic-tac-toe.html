@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Tic-Tac-Toe | Game Nova</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #060a15;
+      color: #f1f5f9;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+      gap: 14px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button, select {
+      background: #131c33;
+      color: #f1f5f9;
+      border: 1px solid rgba(0, 245, 255, 0.4);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #00f5ff, #3b82f6);
+      color: #060a15;
+      border: none;
+    }
+    .scoreboard {
+      display: flex;
+      gap: 20px;
+      background: #0f172a;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 10px;
+    }
+    .cell {
+      width: 100px;
+      height: 100px;
+      background: #0d152a;
+      border: 2px solid rgba(59, 130, 246, 0.45);
+      border-radius: 12px;
+      font-size: 2.5rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .cell:hover { border-color: #00f5ff; transform: scale(1.03); }
+    .cell.x { color: #00f5ff; }
+    .cell.o { color: #a855f7; }
+    .cell.win { background: rgba(0, 245, 255, 0.16); border-color: #22c55e; }
+    #status { font-size: 1.05rem; font-weight: 700; color: #38bdf8; }
+    @media (max-width: 400px) {
+      .board { grid-template-columns: repeat(3, 84px); }
+      .cell { width: 84px; height: 84px; font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <select id="modeSelect" aria-label="Game Mode">
+      <option value="ai">1 Player vs Smart AI</option>
+      <option value="pvp">2 Players (Local Multiplayer)</option>
+    </select>
+    <button id="resetBtn" class="btn-primary" type="button">New Round</button>
+  </div>
+
+  <div class="scoreboard">
+    <span style="color:#00f5ff;">X Wins: <strong id="scoreX">0</strong></span>
+    <span style="color:#94a3b8;">Draws: <strong id="scoreD">0</strong></span>
+    <span style="color:#a855f7;">O Wins: <strong id="scoreO">0</strong></span>
+  </div>
+
+  <div id="status">Player X's Turn</div>
+  <div class="board" id="board"></div>
+
+  <script src="../js/games.js"></script>
+  <script>
+    const wins = [
+      [0,1,2],[3,4,5],[6,7,8],
+      [0,3,6],[1,4,7],[2,5,8],
+      [0,4,8],[2,4,6]
+    ];
+    let cells = Array(9).fill('');
+    let current = 'X';
+    let active = true;
+    let scores = { X: 0, O: 0, D: 0 };
+
+    const boardEl = document.getElementById('board');
+    const statusEl = document.getElementById('status');
+    const modeSelect = document.getElementById('modeSelect');
+
+    function renderBoard() {
+      boardEl.innerHTML = '';
+      cells.forEach((val, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cell' + (val ? ' ' + val.toLowerCase() : '');
+        btn.textContent = val;
+        btn.addEventListener('click', () => makeMove(idx));
+        boardEl.appendChild(btn);
+      });
+    }
+
+    function makeMove(idx) {
+      if (!active || cells[idx]) return;
+      cells[idx] = current;
+      renderBoard();
+
+      const winLine = checkWin(current);
+      if (winLine) {
+        active = false;
+        highlightWin(winLine);
+        scores[current]++;
+        updateScoreboard();
+        statusEl.textContent = 'Player ' + current + ' Wins!';
+        if (current === 'X') {
+          const pts = scores.X * 50;
+          if (typeof NovaStorage !== 'undefined') NovaStorage.recordScore('cyber-tic-tac-toe', pts);
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'GAME_NOVA_SCORE', gameId: 'cyber-tic-tac-toe', score: pts }, '*');
+          }
+        }
+        return;
+      }
+
+      if (cells.every(c => c !== '')) {
+        active = false;
+        scores.D++;
+        updateScoreboard();
+        statusEl.textContent = "It's a Draw!";
+        return;
+      }
+
+      current = current === 'X' ? 'O' : 'X';
+      statusEl.textContent = "Player " + current + "'s Turn";
+
+      if (modeSelect.value === 'ai' && current === 'O' && active) {
+        setTimeout(aiMove, 260);
+      }
+    }
+
+    function aiMove() {
+      if (!active) return;
+      // Try winning move, then block X, else center/random
+      let move = findBestMove('O') ?? findBestMove('X') ?? (cells[4] === '' ? 4 : null);
+      if (move === null) {
+        const open = cells.map((v, i) => v === '' ? i : -1).filter(i => i !== -1);
+        move = open[Math.floor(Math.random() * open.length)];
+      }
+      makeMove(move);
+    }
+
+    function findBestMove(player) {
+      for (const [a, b, c] of wins) {
+        const line = [cells[a], cells[b], cells[c]];
+        if (line.filter(v => v === player).length === 2 && line.includes('')) {
+          return [a, b, c][line.indexOf('')];
+        }
+      }
+      return null;
+    }
+
+    function checkWin(player) {
+      return wins.find(line => line.every(i => cells[i] === player)) || null;
+    }
+
+    function highlightWin(line) {
+      const btns = boardEl.querySelectorAll('.cell');
+      line.forEach(i => btns[i].classList.add('win'));
+    }
+
+    function updateScoreboard() {
+      document.getElementById('scoreX').textContent = scores.X;
+      document.getElementById('scoreO').textContent = scores.O;
+      document.getElementById('scoreD').textContent = scores.D;
+    }
+
+    function resetRound() {
+      cells = Array(9).fill('');
+      current = 'X';
+      active = true;
+      statusEl.textContent = "Player X's Turn";
+      renderBoard();
+    }
+
+    document.getElementById('resetBtn').addEventListener('click', resetRound);
+    modeSelect.addEventListener('change', resetRound);
+    renderBoard();
+  </script>
+</body>
+</html>

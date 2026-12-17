@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1026"/>
+      <stop offset="100%" stop-color="#1e113a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg3)"/>
+  <g transform="translate(150,80)">
+    <rect x="0" y="0" width="66" height="86" rx="10" fill="#172554" stroke="#00f5ff" stroke-width="2.5"/>
+    <rect x="80" y="0" width="66" height="86" rx="10" fill="#3b0764" stroke="#a855f7" stroke-width="2.5"/>
+    <rect x="160" y="0" width="66" height="86" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="2.5"/>
+    <rect x="240" y="0" width="66" height="86" rx="10" fill="#3b0764" stroke="#a855f7" stroke-width="2.5"/>
+    <rect x="0" y="104" width="66" height="86" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="2.5"/>
+    <rect x="80" y="104" width="66" height="86" rx="10" fill="#134e4a" stroke="#00f5ff" stroke-width="2.5"/>
+    <rect x="160" y="104" width="66" height="86" rx="10" fill="#172554" stroke="#00f5ff" stroke-width="2.5"/>
+    <rect x="240" y="104" width="66" height="86" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="2.5"/>
+    <polygon points="33,22 45,44 33,66 21,44" fill="#00f5ff"/>
+    <polygon points="193,126 205,148 193,170 181,148" fill="#00f5ff"/>
+    <circle cx="113" cy="43" r="14" fill="#a855f7"/>
+    <circle cx="273" cy="43" r="14" fill="#a855f7"/>
+  </g>
+  <text x="36" y="50" fill="#38bdf8" font-family="Arial, sans-serif" font-weight="bold" font-size="22" letter-spacing="3">MEMORY MATRIX</text>
+</svg>

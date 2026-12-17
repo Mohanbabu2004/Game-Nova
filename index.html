@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Nova – Online Gaming Website</title>
+  <meta name="description" content="Game Nova is a modern online gaming portal featuring playable HTML5 browser games, leaderboards, and instant arcade fun.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/logo/game-nova-logo.svg" alt="Game Nova Logo">
+        <span>GAME NOVA</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="games.html">All Games</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#trending">Trending</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="nav-auth-slot">
+          <a href="login.html" class="btn btn-primary btn-sm">Login / Sign Up</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">⚡ Next-Gen Browser Arcade</span>
+          <h1 class="hero-title">
+            ENTER THE WORLD OF <span class="highlight">GAMING</span>
+          </h1>
+          <p class="hero-subtitle">
+            Discover, Play and Experience Unlimited Gaming. Jump straight into instant HTML5 arcade action, track high scores, and compete on the Game Nova leaderboard.
+          </p>
+          <div class="hero-cta">
+            <a href="games.html" class="btn btn-primary">Explore Games →</a>
+            <a href="#featured" class="btn btn-outline">Featured Titles</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>9+</strong>
+              <span>Playable Browser Games</span>
+            </div>
+            <div class="stat-item">
+              <strong>8</strong>
+              <span>Gaming Categories</span>
+            </div>
+            <div class="stat-item">
+              <strong>100%</strong>
+              <span>Instant Zero-Install</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="assets/images/hero-cyber.svg" alt="Game Nova Futuristic Controller">
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Games Section -->
+    <section id="featured" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Handpicked Arcade</span>
+            <h2 class="section-title">Featured <span>Games</span></h2>
+            <p class="section-subtitle">Top-rated titles ready to launch directly in your browser.</p>
+          </div>
+          <a href="games.html" class="btn btn-outline btn-sm">View All Games</a>
+        </div>
+        <div id="featured-games-grid" class="games-grid"></div>
+      </div>
+    </section>
+
+    <!-- Popular Categories Section -->
+    <section id="categories" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Browse By Genre</span>
+            <h2 class="section-title">Popular <span>Categories</span></h2>
+            <p class="section-subtitle">Choose your favorite genre and jump straight into gameplay.</p>
+          </div>
+        </div>
+        <div id="categories-grid" class="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- Trending Games Section -->
+    <section id="trending" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Hot Right Now</span>
+            <h2 class="section-title">Trending <span>Games</span></h2>
+            <p class="section-subtitle">Most played cyber hits across the Game Nova community.</p>
+          </div>
+          <a href="leaderboard.html" class="btn btn-purple btn-sm">View Leaderboard</a>
+        </div>
+        <div id="trending-games-grid" class="games-grid"></div>
+      </div>
+    </section>
+
+    <!-- Recently Played Section (Shown automatically once user plays a game) -->
+    <section id="recent-games-section" class="section section-alt" style="display:none;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Jump Back In</span>
+            <h2 class="section-title">Recently <span>Played</span></h2>
+            <p class="section-subtitle">Continue where you left off.</p>
+          </div>
+          <a href="profile.html" class="btn btn-outline btn-sm">My Profile</a>
+        </div>
+        <div id="recent-games-grid" class="games-grid"></div>
+      </div>
+    </section>
+
+    <!-- Latest Gaming News Section -->
+    <section id="news" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Community Dispatch</span>
+            <h2 class="section-title">Latest Gaming <span>News</span></h2>
+            <p class="section-subtitle">Tournaments, engine upgrades, and leaderboard announcements.</p>
+          </div>
+        </div>
+        <div id="news-grid" class="news-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand" style="margin-bottom:0.9rem;">
+            <img src="assets/logo/game-nova-logo.svg" alt="Game Nova Logo">
+            <span>GAME NOVA</span>
+          </a>
+          <p style="color:var(--text-secondary);font-size:0.9rem;">
+            Your futuristic destination for instant browser gaming, live leaderboards, and classic arcade experiences built with HTML5, CSS3, JavaScript, and jQuery.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="games.html">All Games</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Player Zone</h4>
+          <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="profile.html">My Profile &amp; Favorites</a></li>
+            <li><a href="games.html?category=Action">Action Games</a></li>
+            <li><a href="games.html?category=Puzzle">Puzzle Games</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Join Nova Dispatch</h4>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">Get notified when new browser games &amp; tournaments drop.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email" required aria-label="Email address">
+            <button type="submit" class="btn btn-primary btn-sm">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Game Nova. All rights reserved.</span>
+        <span>Built with HTML5, CSS3, JavaScript &amp; jQuery</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>');</script>
+  <script src="js/games.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

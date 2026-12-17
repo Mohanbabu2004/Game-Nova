@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Game Nova</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/logo/game-nova-logo.svg" alt="Game Nova Logo">
+        <span>GAME NOVA</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="games.html">All Games</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#trending">Trending</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="nav-auth-slot">
+          <a href="register.html" class="btn btn-outline btn-sm">Sign Up</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container auth-wrapper">
+        <div class="form-card">
+          <span class="section-tag">Player Access</span>
+          <h1 style="font-family:var(--font-display);margin-bottom:0.4rem;">Login to Game Nova</h1>
+          <p style="color:var(--text-secondary);margin-bottom:1.5rem;font-size:0.92rem;">
+            Sign in to sync your gamer tag on the leaderboard and access your saved profile.
+          </p>
+
+          <form id="login-form" novalidate>
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <input type="email" id="login-email" class="form-control" placeholder="player@example.com" required>
+              <div id="login-email-err" class="form-error"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" class="form-control" placeholder="Minimum 6 characters" required>
+              <div id="login-password-err" class="form-error"></div>
+            </div>
+
+            <div id="login-form-err" class="form-error" style="margin-bottom:1rem;"></div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+          </form>
+
+          <p style="margin-top:1.25rem;text-align:center;color:var(--text-secondary);font-size:0.9rem;">
+            New to Game Nova? <a href="register.html" style="color:var(--neon-cyan);font-weight:600;">Create an Account</a>
+          </p>
+
+          <div class="demo-notice">
+            <strong>Demo Mode Notice:</strong> User accounts, preferences, and favorites are stored locally in browser <code>localStorage</code>. Production authentication requires a secure backend server and hashed credentials.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>');</script>
+  <script src="js/games.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

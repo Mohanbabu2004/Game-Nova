@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | Game Nova</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/logo/game-nova-logo.svg" alt="Game Nova Logo">
+        <span>GAME NOVA</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="games.html">All Games</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#trending">Trending</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <div id="nav-auth-slot">
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container auth-wrapper">
+        <div class="form-card">
+          <span class="section-tag">Join The Arcade</span>
+          <h1 style="font-family:var(--font-display);margin-bottom:0.4rem;">Create Player Account</h1>
+          <p style="color:var(--text-secondary);margin-bottom:1.5rem;font-size:0.92rem;">
+            Pick your gamer tag to record scores and organize your favorite games.
+          </p>
+
+          <form id="register-form" novalidate>
+            <div class="form-group">
+              <label for="reg-name">Full Name</label>
+              <input type="text" id="reg-name" class="form-control" placeholder="Jordan Blake" required>
+              <div id="reg-name-err" class="form-error"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-username">Gamer Tag</label>
+              <input type="text" id="reg-username" class="form-control" placeholder="NovaStriker" required>
+              <div id="reg-username-err" class="form-error"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email">Email Address</label>
+              <input type="email" id="reg-email" class="form-control" placeholder="player@example.com" required>
+              <div id="reg-email-err" class="form-error"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" class="form-control" placeholder="At least 6 characters" required>
+              <div id="reg-password-err" class="form-error"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-confirm">Confirm Password</label>
+              <input type="password" id="reg-confirm" class="form-control" placeholder="Re-enter password" required>
+              <div id="reg-confirm-err" class="form-error"></div>
+            </div>
+
+            <div id="reg-form-err" class="form-error" style="margin-bottom:1rem;"></div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+          </form>
+
+          <p style="margin-top:1.25rem;text-align:center;color:var(--text-secondary);font-size:0.9rem;">
+            Already registered? <a href="login.html" style="color:var(--neon-cyan);font-weight:600;">Login here</a>
+          </p>
+
+          <div class="demo-notice">
+            <strong>Demo Mode Notice:</strong> Registration saves data only in your browser's <code>localStorage</code> for demonstration. Production authentication requires a secure backend.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>');</script>
+  <script src="js/games.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
